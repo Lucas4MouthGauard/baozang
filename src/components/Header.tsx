@@ -36,6 +36,11 @@ const Header: React.FC<HeaderProps> = ({ currentSection, gameState }) => {
     setIsMenuOpen(false)
   }
 
+  const handleMemeHunterClick = () => {
+    // 目前按钮功能不可跳转，显示提示信息
+    alert('$MemeHunter token coming soon! 🚀\n\nThis is a placeholder for future functionality.\nStay tuned for updates!')
+  }
+
   const getCharacterIcon = (characterId: string | null) => {
     switch (characterId) {
       case 'hacker': return <Brain />
@@ -96,6 +101,17 @@ const Header: React.FC<HeaderProps> = ({ currentSection, gameState }) => {
             })}
           </ul>
         </nav>
+
+        {/* $MemeHunter Token Button */}
+        <motion.button
+          className="memehunter-token-btn"
+          onClick={handleMemeHunterClick}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          <Crown className="token-icon" />
+          <span>$MemeHunter</span>
+        </motion.button>
 
         {/* Game Status Display */}
         {gameState.selectedCharacter && (

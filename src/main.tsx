@@ -3,14 +3,18 @@ import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+// 创建React根节点
+const root = ReactDOM.createRoot(document.getElementById('root')!)
+
+// 渲染应用
+root.render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
 )
 
-// 隐藏加载动画
-setTimeout(() => {
+// 隐藏加载动画 - 修复逻辑
+const hideLoading = () => {
   const loading = document.getElementById('loading')
   if (loading) {
     loading.classList.add('hidden')
@@ -20,4 +24,11 @@ setTimeout(() => {
       }
     }, 500)
   }
-}, 2000)
+}
+
+// 等待DOM加载完成后隐藏加载动画
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', hideLoading)
+} else {
+  hideLoading()
+}

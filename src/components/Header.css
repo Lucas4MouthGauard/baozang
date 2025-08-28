@@ -94,6 +94,41 @@
   height: 18px;
 }
 
+/* $MemeHunter Token Button */
+.memehunter-token-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(184, 134, 11, 0.1));
+  border: 2px solid var(--primary-gold);
+  color: var(--primary-gold);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 14px;
+  margin-right: 20px;
+}
+
+.memehunter-token-btn:hover {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(184, 134, 11, 0.2));
+  border-color: var(--secondary-gold);
+  color: var(--secondary-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.memehunter-token-btn .token-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--primary-gold);
+}
+
+.memehunter-token-btn:hover .token-icon {
+  color: var(--secondary-gold);
+}
+
 /* 游戏状态显示 */
 .game-status {
   display: flex;
@@ -204,6 +239,12 @@
   .character-level {
     font-size: 0.7rem;
   }
+  
+  .memehunter-token-btn {
+    margin-right: 15px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
 }
 
 @media (max-width: 768px) {
@@ -253,6 +294,10 @@
   }
   
   .game-status {
+    display: none;
+  }
+  
+  .memehunter-token-btn {
     display: none;
   }
 }
