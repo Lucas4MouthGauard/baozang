@@ -1,0 +1,430 @@
+.treasure {
+  padding: 100px 20px;
+  background: linear-gradient(135deg, var(--light-blue) 0%, var(--dark-blue) 100%);
+  min-height: 100vh;
+}
+
+.treasure-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.treasure-progress {
+  margin: 60px 0;
+  text-align: center;
+}
+
+.treasure-progress h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.5rem;
+  color: var(--primary-gold);
+  margin-bottom: 30px;
+  text-shadow: 2px 2px 4px var(--shadow);
+}
+
+.progress-container {
+  margin-bottom: 40px;
+}
+
+.progress-bar {
+  width: 100%;
+  max-width: 600px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid var(--primary-gold);
+  margin: 0 auto 20px;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-gold), var(--secondary-gold));
+  border-radius: 9px;
+  transition: width 1s ease;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+.progress-text {
+  color: var(--primary-gold);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px var(--shadow);
+}
+
+.requirements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.requirement {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: rgba(15, 32, 39, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.requirement.completed {
+  border-color: #4ade80;
+  background: rgba(74, 222, 128, 0.1);
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.2);
+}
+
+.requirement svg {
+  width: 30px;
+  height: 30px;
+  color: var(--text-light);
+}
+
+.requirement.completed svg {
+  color: #4ade80;
+}
+
+.requirement span {
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.requirement.completed span {
+  color: #4ade80;
+}
+
+.requirement svg:last-child {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  color: #4ade80;
+}
+
+/* 宝藏密室 */
+.treasure-chamber {
+  text-align: center;
+  margin: 60px 0;
+}
+
+.chamber-content {
+  background: rgba(15, 32, 39, 0.9);
+  border: 3px solid var(--primary-gold);
+  border-radius: 20px;
+  padding: 40px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.treasure-chest {
+  margin-bottom: 30px;
+}
+
+.chest-icon {
+  width: 80px;
+  height: 80px;
+  color: var(--primary-gold);
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.5));
+}
+
+.chamber-content h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: var(--primary-gold);
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px var(--shadow);
+}
+
+.chamber-content p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.unlock-button {
+  background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+  color: var(--text-dark);
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Cinzel', serif;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+.unlock-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+}
+
+/* 宝藏揭示 */
+.treasure-revealed {
+  text-align: center;
+  margin: 60px 0;
+}
+
+.treasure-content {
+  background: rgba(15, 32, 39, 0.9);
+  border: 3px solid var(--primary-gold);
+  border-radius: 20px;
+  padding: 40px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.treasure-icon {
+  margin-bottom: 30px;
+}
+
+.treasure-icon svg {
+  width: 100px;
+  height: 100px;
+  color: var(--primary-gold);
+  filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.6));
+}
+
+.treasure-content h2 {
+  font-family: 'Cinzel', serif;
+  font-size: 3rem;
+  color: var(--primary-gold);
+  margin-bottom: 20px;
+  text-shadow: 3px 3px 6px var(--shadow);
+}
+
+.treasure-content > p {
+  color: var(--text-light);
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.achievements {
+  margin-bottom: 40px;
+}
+
+.achievements h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: var(--primary-gold);
+  margin-bottom: 25px;
+}
+
+.achievement-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--primary-gold);
+  border-radius: 10px;
+  color: var(--primary-gold);
+  font-weight: 600;
+}
+
+.achievement-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+.final-stats {
+  margin-top: 40px;
+}
+
+.final-stats h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: var(--primary-gold);
+  margin-bottom: 25px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  background: rgba(15, 32, 39, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 15px;
+}
+
+.stat svg {
+  width: 30px;
+  height: 30px;
+  color: var(--primary-gold);
+}
+
+.stat span {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.stat strong {
+  color: var(--primary-gold);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* 宝藏锁定状态 */
+.treasure-locked {
+  text-align: center;
+  margin: 60px 0;
+}
+
+.locked-content {
+  background: rgba(15, 32, 39, 0.9);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 40px;
+  backdrop-filter: blur(15px);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.locked-icon {
+  width: 60px;
+  height: 60px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.locked-content h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 2rem;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.locked-content p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.missing-requirements h4 {
+  color: var(--primary-gold);
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.missing-requirements ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.missing-requirements li {
+  color: var(--text-light);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.missing-requirements li:last-child {
+  border-bottom: none;
+}
+
+/* 彩带效果 */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3000;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .treasure {
+    padding: 80px 15px;
+  }
+  
+  .treasure-progress h3 {
+    font-size: 2rem;
+  }
+  
+  .requirements-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .chamber-content,
+  .treasure-content,
+  .locked-content {
+    padding: 30px 20px;
+  }
+  
+  .treasure-content h2 {
+    font-size: 2.5rem;
+  }
+  
+  .achievement-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .treasure-progress h3 {
+    font-size: 1.5rem;
+  }
+  
+  .chamber-content h3,
+  .treasure-content h2,
+  .locked-content h3 {
+    font-size: 1.8rem;
+  }
+  
+  .treasure-content > p {
+    font-size: 1.1rem;
+  }
+  
+  .unlock-button {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}
