@@ -12,7 +12,7 @@
 
 .challenges-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 25px;
   margin-top: 60px;
 }
@@ -73,12 +73,20 @@
 }
 
 .difficulty-badge {
-  padding: 4px 12px;
+  padding: 6px 12px;
   border-radius: 12px;
   color: white;
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.difficulty-badge svg {
+  width: 14px;
+  height: 14px;
 }
 
 .challenge-title {
@@ -93,6 +101,41 @@
   font-size: 0.9rem;
   line-height: 1.5;
   margin-bottom: 20px;
+}
+
+.challenge-rewards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.exp-reward {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-gold);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.exp-reward svg {
+  width: 16px;
+  height: 16px;
+}
+
+.special-reward {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fbbf24;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.special-reward svg {
+  width: 16px;
+  height: 16px;
 }
 
 .start-challenge-btn {
@@ -166,6 +209,45 @@
   font-weight: 500;
 }
 
+.achievement-preview {
+  margin-top: 30px;
+  padding: 20px;
+  background: rgba(15, 32, 39, 0.6);
+  border-radius: 15px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.achievement-preview h4 {
+  color: var(--primary-gold);
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  font-family: 'Cinzel', serif;
+}
+
+.achievement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary-gold);
+  font-weight: 600;
+  padding: 8px 16px;
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 20px;
+  border: 1px solid var(--primary-gold);
+}
+
+.achievement-item svg {
+  width: 16px;
+  height: 16px;
+}
+
 /* 挑战模态框 */
 .challenge-modal {
   position: fixed;
@@ -186,7 +268,7 @@
   background: var(--dark-blue);
   border: 2px solid var(--primary-gold);
   border-radius: 20px;
-  max-width: 500px;
+  max-width: 600px;
   width: 100%;
   max-height: 80vh;
   overflow-y: auto;
@@ -207,6 +289,12 @@
   margin: 0;
 }
 
+.challenge-meta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
 .timer {
   display: flex;
   align-items: center;
@@ -218,6 +306,35 @@
 .timer svg {
   width: 18px;
   height: 18px;
+}
+
+.exp-reward-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-gold);
+  font-weight: 600;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 6px 12px;
+  border-radius: 15px;
+}
+
+.exp-reward-display svg {
+  width: 16px;
+  height: 16px;
+}
+
+.story-context {
+  padding: 20px 25px;
+  background: rgba(212, 175, 55, 0.05);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.story-context p {
+  color: var(--text-light);
+  font-style: italic;
+  margin: 0;
+  line-height: 1.6;
 }
 
 .modal-body {
@@ -287,6 +404,95 @@
   outline: none;
   border-color: var(--primary-gold);
   background: rgba(212, 175, 55, 0.05);
+}
+
+.battle-challenge {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.battle-challenge p {
+  color: var(--text-light);
+  margin-bottom: 20px;
+}
+
+.battle-options {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.battle-option {
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--primary-gold);
+  color: var(--primary-gold);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.battle-option:hover {
+  background: var(--primary-gold);
+  color: var(--text-dark);
+}
+
+.hint-system {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.hint-button {
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--primary-gold);
+  color: var(--primary-gold);
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.hint-button:hover {
+  background: var(--primary-gold);
+  color: var(--text-dark);
+}
+
+.hint-content {
+  margin-top: 15px;
+  padding: 15px;
+  background: rgba(212, 175, 55, 0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.hint-content p {
+  color: var(--text-light);
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.next-hint-btn {
+  background: rgba(212, 175, 55, 0.2);
+  border: 1px solid var(--primary-gold);
+  color: var(--primary-gold);
+  padding: 6px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+}
+
+.next-hint-btn:hover:not(:disabled) {
+  background: var(--primary-gold);
+  color: var(--text-dark);
+}
+
+.next-hint-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .modal-footer {
@@ -368,6 +574,17 @@
   .modal-footer {
     padding: 20px;
   }
+  
+  .challenge-meta {
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  
+  .battle-options {
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 @media (max-width: 480px) {
@@ -385,5 +602,15 @@
   
   .question p {
     font-size: 1rem;
+  }
+  
+  .story-context {
+    padding: 15px 20px;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 15px;
   }
 }

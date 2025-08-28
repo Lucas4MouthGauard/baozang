@@ -94,6 +94,77 @@
   height: 18px;
 }
 
+/* 游戏状态显示 */
+.game-status {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(15, 32, 39, 0.8);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  padding: 8px 15px;
+  backdrop-filter: blur(10px);
+}
+
+.character-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.character-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--primary-gold);
+  background: rgba(212, 175, 55, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.character-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.character-name {
+  color: var(--primary-gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.character-level {
+  color: var(--text-light);
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.achievement-badge {
+  position: relative;
+}
+
+.achievement-count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 30px;
+  justify-content: center;
+}
+
+.achievement-count svg {
+  width: 14px;
+  height: 14px;
+}
+
 .menu-toggle {
   display: none;
   background: none;
@@ -111,6 +182,30 @@
 }
 
 /* 响应式设计 */
+@media (max-width: 1024px) {
+  .game-status {
+    gap: 15px;
+    padding: 6px 12px;
+  }
+  
+  .character-info {
+    gap: 10px;
+  }
+  
+  .character-icon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .character-name {
+    font-size: 0.8rem;
+  }
+  
+  .character-level {
+    font-size: 0.7rem;
+  }
+}
+
 @media (max-width: 768px) {
   .nav {
     position: absolute;
@@ -155,6 +250,10 @@
 
   .logo-text {
     font-size: 20px;
+  }
+  
+  .game-status {
+    display: none;
   }
 }
 

@@ -44,11 +44,191 @@
   50% { transform: translateX(-10px); }
 }
 
+/* 通知系统 */
+.notifications-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 350px;
+}
+
+.notification {
+  background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+  color: var(--text-dark);
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.notification::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* 游戏状态覆盖层 */
+.game-stats-overlay {
+  position: fixed;
+  top: 100px;
+  left: 20px;
+  z-index: 900;
+  background: rgba(15, 32, 39, 0.95);
+  border: 2px solid var(--primary-gold);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  min-width: 280px;
+}
+
+.stats-content {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.character-level {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.level-badge {
+  background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+  color: var(--text-dark);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-width: 50px;
+  text-align: center;
+}
+
+.character-name {
+  color: var(--primary-gold);
+  font-weight: 600;
+  font-size: 1rem;
+  font-family: 'Cinzel', serif;
+}
+
+.exp-bar {
+  position: relative;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--primary-gold);
+}
+
+.exp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-gold), var(--secondary-gold));
+  border-radius: 9px;
+  transition: width 0.5s ease;
+}
+
+.exp-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--text-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+.quest-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quest-title {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.quest-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quest-bar {
+  flex: 1;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.quest-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-gold), var(--secondary-gold));
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+
+.quest-progress span {
+  color: var(--text-light);
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 50px;
+  text-align: center;
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
   .App::after {
     height: 60px;
     background-size: 15px 15px;
+  }
+  
+  .notifications-container {
+    right: 15px;
+    left: 15px;
+    max-width: none;
+  }
+  
+  .game-stats-overlay {
+    left: 15px;
+    right: 15px;
+    min-width: auto;
+    top: 80px;
+  }
+  
+  .stats-content {
+    gap: 12px;
+  }
+  
+  .character-level {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
   }
 }
 
@@ -56,5 +236,32 @@
   .App::after {
     height: 40px;
     background-size: 12px 12px;
+  }
+  
+  .notifications-container {
+    top: 15px;
+    right: 10px;
+    left: 10px;
+  }
+  
+  .notification {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+  }
+  
+  .game-stats-overlay {
+    top: 70px;
+    left: 10px;
+    right: 10px;
+    padding: 15px;
+  }
+  
+  .level-badge {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+  }
+  
+  .character-name {
+    font-size: 0.9rem;
   }
 }

@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { Menu, X, Search, MapPin, Compass, Key, Trophy } from 'lucide-react'
+import { Menu, X, Search, MapPin, Compass, Key, Trophy, Crown, Star, Brain, Target } from 'lucide-react'
+import { GameState } from '../App'
 import './Header.css'
 
 interface HeaderProps {
   currentSection: string
+  gameState: GameState
 }
 
-const Header: React.FC<HeaderProps> = ({ currentSection }) => {
+const Header: React.FC<HeaderProps> = ({ currentSection, gameState }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -34,6 +36,26 @@ const Header: React.FC<HeaderProps> = ({ currentSection }) => {
     setIsMenuOpen(false)
   }
 
+  const getCharacterIcon = (characterId: string | null) => {
+    switch (characterId) {
+      case 'hacker': return <Brain />
+      case 'creator': return <Star />
+      case 'analyst': return <Target />
+      case 'explorer': return <Compass />
+      default: return <Search />
+    }
+  }
+
+  const getCharacterName = (characterId: string | null) => {
+    switch (characterId) {
+      case 'hacker': return 'Digital Hacker'
+      case 'creator': return 'Meme Creator'
+      case 'analyst': return 'Cultural Analyst'
+      case 'explorer': return 'Digital Explorer'
+      default: return 'Meme Hunter'
+    }
+  }
+
   return (
     <motion.header 
       className={`header ${scrolled ? 'scrolled' : ''}`}
@@ -47,7 +69,7 @@ const Header: React.FC<HeaderProps> = ({ currentSection }) => {
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.95 }}
         >
-          <Search className="logo-icon" />
+          <Crown className="logo-icon" />
           <span className="logo-text">Meme Hunter</span>
         </motion.div>
 
@@ -74,6 +96,39 @@ const Header: React.FC<HeaderProps> = ({ currentSection }) => {
             })}
           </ul>
         </nav>
+
+        {/* Game Status Display */}
+        {gameState.selectedCharacter && (
+          <motion.div 
+            className="game-status"
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+          >
+            <div className="character-info">
+              <div className="character-icon">
+                {getCharacterIcon(gameState.selectedCharacter)}
+              </div>
+              <div className="character-details">
+                <span className="character-name">{getCharacterName(gameState.selectedCharacter)}</span>
+                <span className="character-level">Level {gameState.characterLevel}</span>
+              </div>
+            </div>
+            <div className="achievement-badge">
+              {gameState.achievements.length > 0 && (
+                <motion.div 
+                  className="achievement-count"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <Trophy />
+                  <span>{gameState.achievements.length}</span>
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+        )}
 
         <motion.button
           className="menu-toggle"
